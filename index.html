@@ -114,6 +114,10 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-act{font:inherit;font-size:14px;font-weight:700;color:#fff;border:2px solid transparent;border-radius:12px;padding:9px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(23,35,60,.2)}
 .dv-act:hover{filter:brightness(1.1)}.dv-act:focus-visible{outline:3px solid #FFD400;outline-offset:2px}
 .dv-exp{margin-bottom:14px}.dv-table .dv-c{text-align:center;font-variant-numeric:tabular-nums}
+.dv-fold{background:#0B2A8A}.dv-filters[hidden],.dv-fold [hidden]{display:none}
+.dv-fstat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--cds-font-size-caption);flex:1 1 220px;min-width:0}
+.dv-fon{background:#FFD400;color:#3A2A00;font-weight:700;border-radius:999px;padding:5px 14px}
+.dv-chip{background:color-mix(in srgb,#1565FF 14%,var(--color-panel));border:1px solid #1565FF;border-radius:999px;padding:4px 12px;font-weight:600}
 .dv-pdf{background:#D91E2E}.dv-xls{background:#0E7A3F}.dv-reset{background:#7C3AED}
 .dv-tall{max-height:560px;overflow:auto}
 .dv-sum thead th{text-align:center;white-space:nowrap;border:1px solid var(--color-border-line)}
@@ -134,7 +138,8 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
   <p class="dv-lead" id="summary">ส่งมอบได้ <b data-draw="k-actual" data-source="kpi" data-field="actual" data-row="0">—</b> หน่วย จากแผน <b data-draw="k-plan" data-source="kpi" data-field="plan" data-row="0">—</b> หน่วย <span data-draw="k-dir">—</span> <b data-draw="k-absgap" data-source="kpi" data-field="absgap" data-row="0">—</b> หน่วย</p>
 </div></header>
 
-<div class="dv-panel" id="controls"><div class="dv-filters" id="filters">
+<div class="dv-panel" id="controls"><div class="dv-acts" id="actions"><button type="button" class="dv-act dv-fold" aria-expanded="true" aria-controls="filters"><span class="dv-when-open">🔼 พับตัวกรอง</span><span class="dv-when-shut" hidden>🔽 เปิดตัวกรอง</span></button><button type="button" class="dv-act dv-reset">🧹 ล้างตัวกรอง</button><div class="dv-fstat" id="filter-status" role="status" data-draw="fstat"></div></div>
+<div class="dv-filters" id="filters">
   <label class="dv-f">ช่วงเวลา
     <select class="dash-select" data-param="period">
       <option value="">ทั้งปี (ต.ค.68–ก.ย.69)</option>
@@ -148,7 +153,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
   <label class="dv-f">ช่องทาง
     <select class="dash-select" data-param="channel"><option value="">ทุกช่องทาง</option><option>Post</option><option>เช่าซื้อ</option><option>เช่าซื้อ คบส.</option></select></label>
 </div>
-<div class="dv-acts" id="actions"><button type="button" class="dv-act dv-reset">🧹 ล้างตัวกรอง</button></div></div>
+</div>
 
 <section id="dept-cards" aria-label="สรุปรายฝ่าย"><div class="dv-dcards" data-draw="dcards" data-source="deptcards">—</div></section>
 
@@ -588,4 +593,13 @@ ALL('.dv-pdf').forEach(b=>b.addEventListener('click',async()=>{const sc=b.datase
   if(window.dashLocal){try{w=window.open(URL.createObjectURL(blob),'_blank');}catch(e){}
     say(w?'เปิดแท็บตัวอย่าง PDF แล้ว':'เบราว์เซอร์บล็อกแท็บใหม่ กรุณาอนุญาต pop-up แล้วกดอีกครั้ง',sc);return;}
   try{say(await saveFile('ตัวอย่าง-PDF-'+NAME[sc]+'.html',blob)?'ดาวน์โหลดตัวอย่างแล้ว เปิดไฟล์แล้วกดพิมพ์ / บันทึก PDF':'หน้านี้ดาวน์โหลดไฟล์ไม่ได้',sc);}catch(e){say('ยังไม่ได้บันทึกตัวอย่าง PDF',sc);}}));
+
+// พับ/เปิดตัวกรอง และจำค่าล่าสุดของผู้ใช้ในเบราว์เซอร์นี้
+const FOLD='dv-filters-folded';
+const setFold=(f)=>{ALL('#filters').forEach(e=>{e.hidden=f});ALL('.dv-fold').forEach(b=>b.setAttribute('aria-expanded',String(!f)));ALL('.dv-when-open').forEach(e=>{e.hidden=f});ALL('.dv-when-shut').forEach(e=>{e.hidden=!f});};
+let folded=false;try{folded=localStorage.getItem(FOLD)==='1';}catch(e){}
+setFold(folded);
+ALL('.dv-fold').forEach(b=>b.addEventListener('click',()=>{folded=!folded;setFold(folded);try{localStorage.setItem(FOLD,folded?'1':'0');}catch(e){}}));
+dash.draw('fstat',(el)=>{const p=P(),t=filterText(),on=['period','dept','div','office','ptype','channel'].map((k,i)=>p[k]?t[i]:null).filter(Boolean);
+  el.replaceChildren(...(on.length?[node('span','dv-fon',`⚠️ กำลังกรองอยู่ ${on.length} รายการ`),...on.map(x=>node('span','dv-chip',x.join(': ')))]:[node('span','','แสดงข้อมูลทั้งหมด ไม่ได้กรอง')]));});
 })();</script></body></html>

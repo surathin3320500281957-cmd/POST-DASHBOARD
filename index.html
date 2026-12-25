@@ -6,7 +6,7 @@
 --cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-lg:20px;--cds-radius:12px;--cds-chart-muted:#a9b6cb;--cds-chart-grid:#e3e9f3;--cds-chart-axis:#9aa8bf;--cds-text-secondary:#5b6880;
 --cds-surface-popover:#fff;--cds-border:#c9d5e8;--cds-shadow-popover:0 6px 18px rgba(23,35,60,.16)}
 body{margin:0;padding:24px;background:var(--color-bg)}
-.dv{max-width:1320px;margin:auto}.dv .dv-dcards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}[hidden]{display:none!important}
+.dv{max-width:1320px;margin:auto}[hidden]{display:none!important}
 .dash-select{font:inherit;font-size:14px;color:var(--color-fg);background-color:#fff;border:1px solid var(--color-border-line);border-radius:10px;padding:7px 8px}
 @media(max-width:560px){body{padding:14px}}
 @media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dv-box,.dv-dcard,.dv-card{break-inside:avoid}}</style></head><body>
@@ -64,7 +64,9 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-sort{font:inherit;font-weight:var(--cds-font-weight-medium);color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .dv-sort[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
 .dv-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:16px 0}
-.dv-dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md);min-height:150px}
+#dept-cards{container-type:inline-size}.dv-dcards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--cds-gap-md);min-height:150px}
+@container (max-width:1133px){.dv-dcards{grid-template-columns:repeat(4,minmax(0,1fr))}.dv-dcards>:first-child{grid-column:span 2}}
+@container (max-width:640px){.dv-dcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dv-dcard{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--color-panel);border:1px solid var(--color-border-line);border-left:8px solid var(--dv-c);border-radius:18px;padding:16px 18px;box-shadow:0 4px 14px color-mix(in srgb,var(--dv-c) 14%,transparent);min-width:0}
 .dv-dcard:hover{border-color:var(--dv-c)}
 .dv-dcard:focus-visible,.dv-bname:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
@@ -101,7 +103,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-kpis .dv-card:has(.dv-up,.dv-down,.dv-even){border-left:8px solid var(--dv-k);background:color-mix(in srgb,var(--dv-k) 13%,var(--color-panel))}
 .dv-kpis .dv-card:has(.dv-up){--dv-k:#008A4E}.dv-kpis .dv-card:has(.dv-down){--dv-k:#D91E2E}.dv-kpis .dv-card:has(.dv-even){--dv-k:#FFC400}
 .dv-big.dv-up{color:color-mix(in srgb,#008A4E 85%,var(--color-fg));font-weight:600}.dv-big.dv-down{color:color-mix(in srgb,#D91E2E 85%,var(--color-fg));font-weight:600}.dv-big.dv-even{font-weight:600}
-.dv-dcard{padding:16px 12px 16px 14px}.dv-dcard .dv-pill{padding:3px 8px;max-width:100%;box-sizing:border-box;white-space:normal;border-radius:14px;font-size:12.5px}
+.dv-dcard{padding:16px 12px 16px 14px;display:flex;flex-direction:column;align-items:flex-start}.dv-dcard .dv-pill{padding:3px 8px;max-width:100%;box-sizing:border-box;white-space:normal;border-radius:14px;font-size:12.5px}
 .dv-status{display:flex;flex-wrap:wrap;gap:6px}.dv-status .dv-pill{margin:0}
 .dv-banner{position:relative;overflow:hidden;border-radius:20px;padding:26px 30px;color:#fff;background:linear-gradient(110deg,#0B2A8A 0%,#1565FF 62%,#00A7C8 100%);box-shadow:0 10px 28px rgba(21,101,255,.3)}
 .dv-banner>div{position:relative;max-width:min(100%,640px)}
@@ -241,6 +243,10 @@ const P=()=>({period:'',dept:'',div:'',office:'',ptype:'',channel:'',level:'dept
 const PLAN='var(--dv-plan)',ACT='var(--dv-act)';
 const DEPT=['#1E2A9E','#1565FF','#CF4F00','#7A4A12','#8B2CF5','#C2189B','#007C99'],CHC=['#8B2CF5','#F0147A','#00B8A0'];
 
+// เปลี่ยนตัวกรอง: ถ้าปลดรายการสุดท้าย ให้กลับเป็นหน้าเริ่มต้นเหมือนเพิ่งเปิดลิงก์
+const FK=['period','dept','div','office','ptype','channel'];
+const setP=(n)=>{const a=P(),b={...a,...n};if(FK.some(k=>a[k])&&!FK.some(k=>b[k]))resetAll();else dash.setParams(n);};
+const resetAll=()=>{q='';sort='gap';asc=true;lim=25;allBoxes=false;allUnits=false;ALL('.dv-search').forEach(i=>{i.value=''});say('','sum');say('','proj');dash.resetParams();redraw();};
 dash.calc('scope',{inputs:['deliveries'],title:'ข้อมูลตามตัวกรอง (ทุกเดือน)',description:'แถวที่ตรงกับฝ่าย กอง สำนักงาน ประเภท และช่องทางที่เลือก',fn:(deliveries)=>{
   const p=dash.params();
   return deliveries.filter(r=>['dept','div','office','ptype','channel'].every(k=>!p[k]||r[k]===p[k]));
@@ -320,12 +326,12 @@ const pick=(name,key,all,parents)=>dash.draw(name,(sel)=>{
   const g=dash.data('deliveries'),p=P();
   const v=[...new Set((g.status==='ok'?g.data:[]).filter(r=>parents.every(k=>!p[k]||r[k]===p[k])).map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'th'));
   sel.replaceChildren(new Option(all,''),...v.map(x=>new Option(x,x)));sel.value=p[key];
-  sel.onchange=()=>{const s={[key]:sel.value};if(key==='dept'){s.div='';s.office='';if(sel.value)s.level='div';}if(key==='div'){s.office='';if(sel.value)s.level='office';}if(key==='office'&&sel.value)s.level='office';dash.setParams(s);};
+  sel.onchange=()=>{const s={[key]:sel.value};if(key==='dept'){s.div='';s.office='';if(sel.value)s.level='div';}if(key==='div'){s.office='';if(sel.value)s.level='office';}if(key==='office'&&sel.value)s.level='office';setP(s);};
 });
 pick('f-dept','dept','ทุกฝ่าย',[]);pick('f-div','div','ทุกกอง',['dept']);pick('f-office','office','ทุกสำนักงาน',['dept','div']);pick('f-ptype','ptype','ทุกประเภท',[]);
-ALL('.dv select[data-param]').forEach(s=>s.addEventListener('change',()=>dash.setParams({[s.dataset.param]:s.value})));
-ALL('.dv [data-set]').forEach(b=>b.addEventListener('click',()=>dash.setParams({[b.dataset.set]:b.dataset.val})));
-ALL('.dv-reset').forEach(b=>b.addEventListener('click',()=>{q='';lim=25;ALL('.dv-search').forEach(i=>{i.value=''});dash.resetParams();}));
+ALL('.dv select[data-param]').forEach(s=>s.addEventListener('change',()=>setP({[s.dataset.param]:s.value})));
+ALL('.dv [data-set]').forEach(b=>b.addEventListener('click',()=>setP({[b.dataset.set]:b.dataset.val})));
+ALL('.dv-reset').forEach(b=>b.addEventListener('click',resetAll));
 dash.onData(()=>{const p=P();
   ALL('.dv select[data-param]').forEach(s=>{s.value=p[s.dataset.param]});
   ALL('.dv [data-set]').forEach(b=>b.setAttribute('aria-pressed',String(p[b.dataset.set]===b.dataset.val)));
@@ -367,7 +373,7 @@ dash.draw('monthly',(el)=>{
     .on('pointerenter',(ev,d)=>{tip.textContent=`${d.month}${cum?' (สะสม)':''}\nแผน ${fmt(d[a])}\nผล ${fmt(d[b])}\nผลต่าง ${sg(d[b]-d[a])}`;tip.hidden=false;
       const c=x(d.mi)+x.bandwidth()/2;tip.style.left=Math.max(0,Math.min(W-152,c>W/2?c-x.step()/2-156:c+x.step()/2+6))+'px';})
     .on('pointerleave',()=>{tip.hidden=true})
-    .on('click',(ev,d)=>dash.setParams({period:p.period==='M'+d.mi?'':'M'+d.mi}));
+    .on('click',(ev,d)=>setP({period:p.period==='M'+d.mi?'':'M'+d.mi}));
 });
 
 const node=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
@@ -375,7 +381,7 @@ const node=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=
 const val=(src,d,f,text,c,t)=>{const e=node(t||'span',c,text);e.dataset.source=src;e.dataset.field=f;e.dataset.where='unit='+encodeURIComponent(d.unit);return e;};
 const gcls=(v)=>v<0?'dv-bad':v>0?'dv-ok':'';
 const deptName=(u)=>'ฝ่าย '+u.replace(/^\d+\s*-\s*/,'');
-const drill=(p,u)=>dash.setParams(p.level==='dept'?{dept:u,div:'',office:'',level:'div'}:p.level==='div'?{div:u,office:'',level:'office'}:{office:p.office===u?'':u});
+const drill=(p,u)=>setP(p.level==='dept'?{dept:u,div:'',office:'',level:'div'}:p.level==='div'?{div:u,office:'',level:'office'}:{office:p.office===u?'':u});
 
 // card รายฝ่าย
 dash.draw('dcards',(el)=>{
@@ -388,7 +394,7 @@ dash.draw('dcards',(el)=>{
     const l1=node('span','dv-line');l1.append('จากแผน ',val('deptcards',d,'plan',fmt(d.plan)));
     const l2=node('span','dv-pill '+stat(d.gap));l2.append(d.gap<0?'▼ ':d.gap>0?'▲ ':'＝ ',val('deptcards',d,'pct',pc(d.pct)),' · ',val('deptcards',d,'gap',sg(d.gap)));
     b.append(h,val('deptcards',d,'actual',fmt(d.actual),'dv-dbig'),l1,l2);
-    b.onclick=()=>dash.setParams(all||p.dept===d.unit?{dept:'',div:'',office:'',level:'dept'}:{dept:d.unit,div:'',office:'',level:'div'});
+    b.onclick=()=>setP(all||p.dept===d.unit?{dept:'',div:'',office:'',level:'dept'}:{dept:d.unit,div:'',office:'',level:'div'});
     return b;}));
 });
 
@@ -607,7 +613,7 @@ setFold(folded);
 ALL('.dv-fold').forEach(b=>b.addEventListener('click',()=>{folded=!folded;setFold(folded);try{localStorage.setItem(FOLD,folded?'1':'0');}catch(e){}}));
 const CHIP={period:'#1565FF',dept:'#1E2A9E',div:'#8B2CF5',office:'#C2189B',ptype:'#007C99',channel:'#CF4F00'};
 // ปลดเฉพาะรายการที่กด แล้วปรับระดับการแสดงผลให้เข้ากับตัวกรองที่เหลือ
-const unpick=(k)=>{const p={...P(),[k]:''},n={[k]:''};if(k==='dept'||k==='div'||k==='office')n.level=p.office||k==='office'||p.div?'office':p.dept||k==='div'?'div':'dept';dash.setParams(n);
+const unpick=(k)=>{const p={...P(),[k]:''},n={[k]:''};if(k==='dept'||k==='div'||k==='office')n.level=p.office||k==='office'||p.div?'office':p.dept||k==='div'?'div':'dept';setP(n);
   const r=document.querySelector('.dv-reset');if(r)r.focus({preventScroll:true});};
 dash.draw('fstat',(el)=>{const p=P(),t=filterText(),on=Object.keys(CHIP).map((k,i)=>p[k]?[k,t[i].join(': ')]:null).filter(Boolean);
   el.replaceChildren(...(on.length?[node('span','dv-fon',`⚠️ กำลังกรองอยู่ ${on.length} รายการ`),...on.map(([k,x])=>{const b=node('button','dv-chip'),c=node('span','dv-chipx','✕');b.type='button';b.style.background=CHIP[k];b.setAttribute('aria-label','ปลดตัวกรอง '+x);c.setAttribute('aria-hidden','true');b.append(node('span','',x),c);b.onclick=()=>unpick(k);return b;})]:[node('span','','แสดงข้อมูลทั้งหมด ไม่ได้กรอง')]));});

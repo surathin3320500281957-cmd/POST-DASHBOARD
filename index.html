@@ -77,7 +77,8 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:var(--cds-gap-lg);min-height:300px}
 .dv-box{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;min-width:0;box-shadow:0 4px 14px color-mix(in srgb,var(--color-fg) 6%,transparent)}
 .dv-bname{font:inherit;font-size:var(--cds-font-size-heading);font-weight:600;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
-.dv-bname:hover{text-decoration:underline;text-underline-offset:4px}
+.dv-box{cursor:pointer}.dv-box:hover{border-color:#1565FF;border-top-color:var(--dv-s);box-shadow:0 0 0 2px #1565FF,0 10px 24px rgba(21,101,255,.25)}
+.dv-box:active{background:color-mix(in srgb,#1565FF 8%,var(--color-panel))}
 .dv-btot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 .dv-btot b{font-size:32px;line-height:1.35;color:var(--color-fg);margin-right:8px}
 .dv-stack{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--color-border-line);margin:6px 0 12px}
@@ -158,7 +159,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 <section id="dept-cards" aria-label="สรุปรายฝ่าย"><div class="dv-dcards" data-draw="dcards" data-source="deptcards">—</div></section>
 
 <section id="boxes">
-  <div class="dv-head"><div><h2 class="dv-h2" id="h-boxes">สรุปผลงานรายหน่วย</h2><div class="dv-sub">แผน ผล และผลต่าง (หน่วย) แยกตามช่องทาง · กดชื่อเพื่อดูระดับถัดไป</div><div class="dv-status" id="status-key" style="margin-top:8px"><span class="dv-pill dv-up">▲ สูงกว่าแผน</span><span class="dv-pill dv-even">＝ เท่ากับแผน</span><span class="dv-pill dv-down">▼ ต่ำกว่าแผน</span></div></div>
+  <div class="dv-head"><div><h2 class="dv-h2" id="h-boxes">สรุปผลงานรายหน่วย</h2><div class="dv-sub">แผน ผล และผลต่าง (หน่วย) แยกตามช่องทาง · กดที่กล่องเพื่อดูระดับถัดไป</div><div class="dv-status" id="status-key" style="margin-top:8px"><span class="dv-pill dv-up">▲ สูงกว่าแผน</span><span class="dv-pill dv-even">＝ เท่ากับแผน</span><span class="dv-pill dv-down">▼ ต่ำกว่าแผน</span></div></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="level" data-val="dept">ฝ่าย</button><button type="button" class="dv-btn" data-set="level" data-val="div">กอง</button><button type="button" class="dv-btn" data-set="level" data-val="office">สำนักงาน</button></div></div>
   <div class="dv-boxes" data-draw="boxes" data-source="boxes">—</div>
 </section>
@@ -398,7 +399,9 @@ dash.draw('boxes',(el)=>{
   const chs=CHS.filter(c=>!p.channel||c[1]===p.channel);
   el.replaceChildren(...show.map(d=>{
     const v=(f,t,c,tag)=>val('boxes',d,f,t,c,tag),box=node('article','dv-box '+stat(d.gap));
-    const nm=node('button','dv-bname',p.level==='dept'?deptName(d.unit):p.level==='div'?'กอง '+d.unit:d.unit);nm.type='button';nm.onclick=()=>drill(p,d.unit);
+    const nm=node('button','dv-bname',p.level==='dept'?deptName(d.unit):p.level==='div'?'กอง '+d.unit:d.unit);nm.type='button';
+    // กดได้ทั้งกล่อง ยกเว้นตอนลากคลุมข้อความเพื่อคัดลอก
+    box.onclick=()=>{const t=getSelection();if(t&&!t.isCollapsed&&box.contains(t.anchorNode))return;drill(p,d.unit);};
     const tot=node('div','dv-btot');tot.append(v('actual',fmt(d.actual),'','b'),'หน่วย · ',v('projects',fmt(d.projects)),' โครงการ');
     const st=node('div','dv-stack');st.setAttribute('aria-hidden','true');
     chs.forEach(([k])=>{if(!d[k+'_actual'])return;const i=node('span');i.style.cssText=`flex:${d[k+'_actual']} 0 0;background:${CHC[CHS.findIndex(c=>c[0]===k)]}`;st.append(i);});

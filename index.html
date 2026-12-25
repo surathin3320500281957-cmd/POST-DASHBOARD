@@ -11,7 +11,7 @@ body{margin:0;padding:24px;background:var(--color-bg)}
 @media(max-width:560px){body{padding:14px}}
 @media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dv-box,.dv-dcard,.dv-card{break-inside:avoid}}</style></head><body>
 <style>
-.dv{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.55}
+.dv{--dv-plan:#FF8A00;--dv-act:#1565FF;--dv-plan-t:color-mix(in srgb,#D95A00 82%,var(--color-fg));--dv-act-t:color-mix(in srgb,#1565FF 82%,var(--color-fg));--color-fg-muted:color-mix(in srgb,#1565FF 38%,var(--color-fg));--cds-text-secondary:var(--color-fg-muted);--color-border-line:color-mix(in srgb,#1565FF 24%,var(--color-panel));--cds-chart-grid:color-mix(in srgb,#1565FF 14%,var(--color-panel));--cds-chart-axis:#1565FF;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.55}
 .dv-h1{font-size:var(--cds-font-size-title);font-weight:var(--cds-font-weight-medium);margin:0;line-height:1.4}
 .dv-lead{margin:4px 0 0;font-size:var(--cds-font-size-body);max-width:72ch}
 .dv-lead b,.dv-num{font-variant-numeric:tabular-nums}
@@ -20,7 +20,9 @@ body{margin:0;padding:24px;background:var(--color-bg)}
 .dv-f select{width:100%;min-width:0}
 .dv-btn{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 12px;cursor:pointer}
 .dv-btn:disabled{opacity:.45;cursor:default}
-.dv-btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.dv-btn[aria-pressed="true"]{background:#1565FF;color:#fff;border-color:#1565FF;font-weight:600;box-shadow:0 3px 10px rgba(21,101,255,.35)}
+.dv-f select.dv-on{background-color:#1565FF;color:#fff;border-color:#1565FF;font-weight:600}
+.dv-f select.dv-on option,.dv-f select.dv-on optgroup{background:#fff;color:#17233c;font-weight:400}
 .dv-btn:focus-visible,.dv-row:focus-visible,.dv-search:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
 .dv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
 .dv-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
@@ -34,7 +36,7 @@ body{margin:0;padding:24px;background:var(--color-bg)}
 .dv-seg{display:flex;flex-wrap:wrap;gap:4px}
 .dv-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:8px}
 .dv-key{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.dv-key.dv-tick{width:3px;height:14px;background:var(--color-fg);border-radius:0}
+.dv-kp{background:var(--dv-plan)}.dv-ka{background:var(--dv-act)}.dv-tp{color:var(--dv-plan-t)}.dv-ta{color:var(--dv-act-t)}
 .dv-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-lg)}
 .dv-chart{position:relative;min-height:280px}
 .dv-chart svg{display:block;width:100%}
@@ -45,9 +47,9 @@ button.dv-row{cursor:pointer}
 button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
 .dv-narrow .dv-row{grid-template-columns:1fr auto 56px;gap:3px 10px}
 .dv-narrow .dv-track{grid-column:1/-1;grid-row:2}
-.dv-track{position:relative;height:16px}
-.dv-bar{position:absolute;left:0;top:2px;bottom:2px;border-radius:0 3px 3px 0}
-.dv-plan{position:absolute;top:-1px;bottom:-1px;width:3px;margin-left:-1px;background:var(--color-fg)}
+.dv-track{position:relative;height:24px}
+.dv-bar{position:absolute;left:0;top:13px;height:11px;border-radius:0 4px 4px 0;background:var(--dv-act)}
+.dv-bar.dv-plan{top:0;background:var(--dv-plan)}
 .dv-r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dv-pair{display:grid;gap:3px;margin-bottom:14px;font-size:var(--cds-font-size-caption)}
 .dv-pl{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center}
@@ -66,7 +68,8 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-dcard{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--color-panel);border:1px solid var(--color-border-line);border-left:8px solid var(--dv-c);border-radius:18px;padding:16px 18px;box-shadow:0 4px 14px color-mix(in srgb,var(--dv-c) 14%,transparent);min-width:0}
 .dv-dcard:hover{border-color:var(--dv-c)}
 .dv-dcard:focus-visible,.dv-bname:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.dv-dcard[aria-pressed="true"]{border-color:var(--dv-c);background:color-mix(in srgb,var(--dv-c) 10%,var(--color-panel))}
+.dv-dcard[aria-pressed="true"]{border-color:var(--dv-c);background:var(--dv-c);color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--dv-c) 45%,transparent)}
+.dv-dcard[aria-pressed="true"] :is(.dv-dbig,.dv-line){color:#fff}
 .dv-dname{display:flex;gap:8px;align-items:center;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
 .dv-dbig{display:block;font-size:34px;font-weight:700;line-height:1.35;color:var(--dv-c);font-variant-numeric:tabular-nums}
 .dv-line{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
@@ -87,6 +90,18 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-mon>div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 .dv-verdict{margin-top:auto;border-radius:12px;padding:10px 14px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--dv-v) 12%,transparent)}
 .dv-verdict b{display:block;color:var(--dv-v);font-weight:600}
+.dv-up{--dv-s:#008A4E;--dv-st:#fff}.dv-down{--dv-s:#D91E2E;--dv-st:#fff}.dv-even{--dv-s:#FFC400;--dv-st:#3A2A00}
+.dv-pill{display:inline-block;margin-top:6px;padding:3px 11px;border-radius:999px;border:1.5px solid transparent;background:var(--dv-s);color:var(--dv-st);font-size:var(--cds-font-size-caption);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dv-dcard[aria-pressed="true"] .dv-pill{border-color:#fff}
+.dv-box{border-top:6px solid var(--dv-s)}
+.dv-verdict{background:var(--dv-s);color:var(--dv-st)}
+.dv-verdict b,.dv-verdict .dv-sub{color:var(--dv-st)}
+.dv-verdict b{font-size:var(--cds-font-size-body)}
+.dv-kpis .dv-card:has(.dv-up,.dv-down,.dv-even){border-left:8px solid var(--dv-k);background:color-mix(in srgb,var(--dv-k) 13%,var(--color-panel))}
+.dv-kpis .dv-card:has(.dv-up){--dv-k:#008A4E}.dv-kpis .dv-card:has(.dv-down){--dv-k:#D91E2E}.dv-kpis .dv-card:has(.dv-even){--dv-k:#FFC400}
+.dv-big.dv-up{color:color-mix(in srgb,#008A4E 85%,var(--color-fg));font-weight:600}.dv-big.dv-down{color:color-mix(in srgb,#D91E2E 85%,var(--color-fg));font-weight:600}.dv-big.dv-even{font-weight:600}
+.dv-dcard{padding:16px 12px 16px 14px}.dv-dcard .dv-pill{padding:3px 8px;max-width:100%;box-sizing:border-box;white-space:normal;border-radius:14px;font-size:12.5px}
+.dv-status{display:flex;flex-wrap:wrap;gap:6px}.dv-status .dv-pill{margin:0}
 @media print{.dv-btn,.dv-search{display:none}}
 </style>
 <div class="dv">
@@ -114,7 +129,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 <section id="dept-cards" aria-label="สรุปรายฝ่าย"><div class="dv-dcards" data-draw="dcards" data-source="deptcards">—</div></section>
 
 <section id="boxes">
-  <div class="dv-head"><div><h2 class="dv-h2" id="h-boxes">สรุปผลงานรายหน่วย</h2><div class="dv-sub">แผน ผล และผลต่าง (หน่วย) แยกตามช่องทาง · กดชื่อเพื่อดูระดับถัดไป</div></div>
+  <div class="dv-head"><div><h2 class="dv-h2" id="h-boxes">สรุปผลงานรายหน่วย</h2><div class="dv-sub">แผน ผล และผลต่าง (หน่วย) แยกตามช่องทาง · กดชื่อเพื่อดูระดับถัดไป</div><div class="dv-status" id="status-key" style="margin-top:8px"><span class="dv-pill dv-up">▲ สูงกว่าแผน</span><span class="dv-pill dv-even">＝ เท่ากับแผน</span><span class="dv-pill dv-down">▼ ต่ำกว่าแผน</span></div></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="level" data-val="dept">ฝ่าย</button><button type="button" class="dv-btn" data-set="level" data-val="div">กอง</button><button type="button" class="dv-btn" data-set="level" data-val="office">สำนักงาน</button></div></div>
   <div class="dv-boxes" data-draw="boxes" data-source="boxes">—</div>
 </section>
@@ -129,24 +144,24 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 <section class="dv-card" id="monthly" data-embeddable>
   <div class="dv-head"><div><h2 class="dv-h2" id="h-monthly">แผนและผลส่งมอบตามเดือน</h2><div class="dv-sub">หน่วย · กดที่เดือนเพื่อกรองทั้งหน้า กดซ้ำเพื่อยกเลิก</div></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="mode" data-val="month">รายเดือน</button><button type="button" class="dv-btn" data-set="mode" data-val="cum">สะสม</button></div></div>
-  <div class="dv-legend"><span><i class="dv-key" style="background:var(--cds-chart-muted)"></i>แผน</span><span><i class="dv-key dv-c0"></i>ผล</span></div>
+  <div class="dv-legend"><span><i class="dv-key dv-kp"></i>แผน</span><span><i class="dv-key dv-ka"></i>ผล</span></div>
   <div class="dv-chart" data-draw="monthly" data-source="months">—</div>
 </section>
 
 <section class="dv-card" id="units" data-embeddable>
   <div class="dv-head"><div><h2 class="dv-h2" id="h-units">เปรียบเทียบหน่วยส่งมอบ</h2><div class="dv-sub">กดที่หน่วยเพื่อดูระดับถัดไป · ฝ่าย › กอง › สำนักงาน</div></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="level" data-val="dept">ฝ่าย</button><button type="button" class="dv-btn" data-set="level" data-val="div">กอง</button><button type="button" class="dv-btn" data-set="level" data-val="office">สำนักงาน</button></div></div>
-  <div class="dv-head"><div class="dv-legend" style="margin:0"><span><i class="dv-key dv-c0"></i>ผล</span><span><i class="dv-key dv-tick"></i>แผน</span><span>ตัวเลข: ผล / แผน และผลต่าง</span></div>
+  <div class="dv-head"><div class="dv-legend" style="margin:0"><span><i class="dv-key dv-ka"></i>ผล</span><span><i class="dv-key dv-kp"></i>แผน</span><span>ตัวเลข: ผล / แผน และผลต่าง</span></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="usort" data-val="gap">ขาดแผนก่อน</button><button type="button" class="dv-btn" data-set="usort" data-val="actual">ผลมากก่อน</button></div></div>
   <div data-draw="units" data-source="units" style="min-height:200px">—</div>
 </section>
 
 <div class="dv-two">
   <section class="dv-card" id="channels" data-embeddable><div class="dv-head"><div><h2 class="dv-h2" id="h-channels">ช่องทางส่งมอบ</h2><div class="dv-sub">แผนเทียบผล (หน่วย) · ช่องทาง “เช่า” ไม่มีทั้งแผนและผลตลอดปี</div></div></div>
-    <div class="dv-legend"><span><i class="dv-key" style="background:var(--cds-chart-muted)"></i>แผน</span><span><i class="dv-key dv-c0"></i>ผล</span></div>
+    <div class="dv-legend"><span><i class="dv-key dv-kp"></i>แผน</span><span><i class="dv-key dv-ka"></i>ผล</span></div>
     <div data-draw="channels" data-source="channels" style="min-height:150px">—</div></section>
   <section class="dv-card" id="types" data-embeddable><div class="dv-head"><div><h2 class="dv-h2" id="h-types">ประเภทโครงการ</h2><div class="dv-sub">แผนเทียบผล (หน่วย)</div></div></div>
-    <div class="dv-legend"><span><i class="dv-key" style="background:var(--cds-chart-muted)"></i>แผน</span><span><i class="dv-key dv-c0"></i>ผล</span></div>
+    <div class="dv-legend"><span><i class="dv-key dv-kp"></i>แผน</span><span><i class="dv-key dv-ka"></i>ผล</span></div>
     <div data-draw="types" data-source="types" style="min-height:150px">—</div></section>
 </div>
 
@@ -182,7 +197,8 @@ const ALL=(id)=>document.querySelectorAll(id);
 const fmt=(n)=>d3.format(',')(n), sg=(n)=>n===0?'0':(n>0?'+':'−')+fmt(Math.abs(n));
 const pc=(p)=>p==null?'ไม่มีแผน':d3.format('.1%')(p);
 const P=()=>({period:'',dept:'',div:'',office:'',ptype:'',channel:'',level:'dept',usort:'gap',mode:'month',...dash.params()});
-ALL('.dv-c0').forEach(e=>{e.style.background=dash.colors[0]});
+const PLAN='var(--dv-plan)',ACT='var(--dv-act)';
+const DEPT=['#1E2A9E','#1565FF','#CF4F00','#7A4A12','#8B2CF5','#C2189B','#007C99'],CHC=['#8B2CF5','#F0147A','#00B8A0'];
 
 dash.calc('scope',{inputs:['deliveries'],title:'ข้อมูลตามตัวกรอง (ทุกเดือน)',description:'แถวที่ตรงกับฝ่าย กอง สำนักงาน ประเภท และช่องทางที่เลือก',fn:(deliveries)=>{
   const p=dash.params();
@@ -245,16 +261,17 @@ dash.calc('boxes',{inputs:['filtered'],title:'สรุปผลงานรา�
 
 // ตัวเลขสรุป
 const kpi=(name,f)=>dash.draw(name,(el)=>{const g=dash.data('kpi');if(g.status!=='ok'||!g.data.length){el.textContent='—';return;}f(el,g.data[0]);});
-const tone=(el,v)=>{el.classList.toggle('dv-bad',v<0);el.classList.toggle('dv-ok',v>0);};
+const stat=(v)=>v<0?'dv-down':v>0?'dv-up':'dv-even';
+const tone=(el,v)=>{el.classList.remove('dv-down','dv-up','dv-even');el.classList.add(stat(v));};
 kpi('k-actual',(e,d)=>{e.textContent=fmt(d.actual)});
 kpi('k-plan',(e,d)=>{e.textContent=fmt(d.plan)});
 kpi('k-absgap',(e,d)=>{e.textContent=fmt(d.absgap)});
 kpi('k-dir',(e,d)=>{e.textContent=d.gap<0?'ต่ำกว่าแผน':d.gap>0?'สูงกว่าแผน':'ต่างจากแผน'});
 kpi('k-pct',(e,d)=>{e.textContent=pc(d.pct);tone(e,d.gap)});
 kpi('k-gap',(e,d)=>{e.textContent=sg(d.gap);tone(e,d.gap)});
-kpi('k-below',(e,d)=>{e.textContent=fmt(d.below)});
+kpi('k-below',(e,d)=>{e.textContent=fmt(d.below);tone(e,d.below?-1:1)});
 kpi('k-offices',(e,d)=>{e.textContent=fmt(d.offices)});
-kpi('k-worst',(e,d)=>{e.textContent=d.worst||'ไม่มี'});
+kpi('k-worst',(e,d)=>{e.textContent=d.worst||'ไม่มี';tone(e,d.worst?-1:1)});
 kpi('k-worstgap',(e,d)=>{e.textContent=d.worstgap==null?'—':sg(d.worstgap)});
 
 // ตัวกรอง
@@ -271,6 +288,8 @@ ALL('.dv-reset').forEach(b=>b.addEventListener('click',()=>dash.resetParams()));
 dash.onData(()=>{const p=P();
   ALL('.dv select[data-param]').forEach(s=>{s.value=p[s.dataset.param]});
   ALL('.dv [data-set]').forEach(b=>b.setAttribute('aria-pressed',String(p[b.dataset.set]===b.dataset.val)));
+  const F=(s)=>s.dataset.param||s.dataset.draw.slice(2);
+  ALL('.dv-f select').forEach(s=>s.classList.toggle('dv-on',!!p[F(s)]));
   ALL('.dv-reset').forEach(b=>{b.disabled=!['period','dept','div','office','ptype','channel'].some(k=>p[k])});
 });
 const ready=(el,id)=>{const g=dash.data(id);
@@ -281,7 +300,7 @@ const ready=(el,id)=>{const g=dash.data(id);
 dash.draw('monthly',(el)=>{
   const data=ready(el,'months');if(!data)return;
   const p=P(),cum=p.mode==='cum',a=cum?'cumPlan':'plan',b=cum?'cumActual':'actual';
-  const W=el.clientWidth,H=290,m={t:18,r:12,b:28,l:46};el.replaceChildren();
+  const W=el.clientWidth,H=290,m={t:18,r:12,b:28,l:56};el.replaceChildren();
   const s=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img')
     .attr('aria-label',`แผนและผลส่งมอบ${cum?'สะสม':'รายเดือน'} `+data.map(d=>`${d.month} แผน ${d[a]} ผล ${d[b]}`).join(', '));
   const x=d3.scaleBand(data.map(d=>d.mi),[m.l,W-m.r]).padding(.22),y=d3.scaleLinear([0,d3.max(data,d=>Math.max(d[a],d[b]))||1],[H-m.b,m.t]).nice(5);
@@ -289,17 +308,18 @@ dash.draw('monthly',(el)=>{
     s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');
     s.append('text').attr('x',m.l-8).attr('y',y(t)).attr('dy','.35em').attr('text-anchor','end').text(fmt(t));}
   const on=(d)=>!p.period||(p.period[0]==='Q'?Math.ceil(d.mi/3)===+p.period.slice(1):d.mi===+p.period.slice(1));
+  if(p.period)s.append('g').selectAll('rect').data(data.filter(on)).join('rect').attr('x',d=>x(d.mi)-x.step()*x.padding()/2).attr('width',x.step()).attr('y',0).attr('height',H).style('fill','#FFD400').style('opacity',.32);
   const step=x.step()<38?2:1;
   s.append('g').selectAll('text').data(data).join('text').attr('x',d=>x(d.mi)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').text((d,i)=>i%step?'':W>680?d.month:d.month.replace(/\d+$/,''));
   if(cum){
-    for(const [k,c] of [[a,'var(--cds-chart-muted)'],[b,dash.colors[0]]]){
-      s.append('path').datum(data).attr('fill','none').attr('stroke-width',2.5).style('stroke',c).attr('d',d3.line(d=>x(d.mi)+x.bandwidth()/2,d=>y(d[k])));
-      s.append('g').selectAll('circle').data(data).join('circle').attr('cx',d=>x(d.mi)+x.bandwidth()/2).attr('cy',d=>y(d[k])).attr('r',3.5).style('fill',c).style('opacity',d=>on(d)?1:.3);}
+    for(const [k,c] of [[a,PLAN],[b,ACT]]){
+      s.append('path').datum(data).attr('fill','none').attr('stroke-width',4).attr('stroke-linejoin','round').style('stroke',c).attr('d',d3.line(d=>x(d.mi)+x.bandwidth()/2,d=>y(d[k])));
+      s.append('g').selectAll('circle').data(data).join('circle').attr('cx',d=>x(d.mi)+x.bandwidth()/2).attr('cy',d=>y(d[k])).attr('r',5).style('fill',c).style('opacity',d=>on(d)?1:.3);}
   }else{
     const w=x.bandwidth()/2;
-    [[a,'var(--cds-chart-muted)',0],[b,dash.colors[0],1]].forEach(([k,c,i])=>
+    [[a,PLAN,0],[b,ACT,1]].forEach(([k,c,i])=>
       s.append('g').selectAll('rect').data(data).join('rect').attr('x',d=>x(d.mi)+i*w+(i?.5:0)).attr('width',Math.max(1,w-1)).attr('y',d=>y(d[k])).attr('height',d=>y(0)-y(d[k])).style('fill',c).style('opacity',d=>on(d)?1:.28));
-    if(x.bandwidth()>=44)s.append('g').selectAll('text').data(data).join('text').attr('x',d=>x(d.mi)+w*1.5).attr('y',d=>y(d[b])-5).attr('text-anchor','middle').text(d=>d[b]?fmt(d[b]):'');
+    for(const [k,o,c] of [[a,.5,'var(--dv-plan-t)'],[b,1.5,'var(--dv-act-t)']])if(x.bandwidth()>=(k===a?68:44))s.append('g').selectAll('text').data(data).join('text').attr('x',d=>x(d.mi)+w*o).attr('y',d=>y(d[k])-5).attr('text-anchor','middle').style('fill',c).style('font-weight',600).text(d=>d[k]?fmt(d[k]):'');
   }
   s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-axis)');
   const tip=document.createElement('div');tip.className='dv-tip';tip.hidden=true;el.append(tip);
@@ -322,11 +342,11 @@ dash.draw('dcards',(el)=>{
   const data=ready(el,'deptcards');if(!data)return;const p=P();
   el.replaceChildren(...data.map((d,i)=>{
     const all=i===0,b=node('button','dv-dcard'),h=node('span','dv-dname'),ic=node('span','',all?'📋':'🏢');ic.setAttribute('aria-hidden','true');
-    b.type='button';b.style.setProperty('--dv-c',all?'var(--color-fg)':dash.colors[(i-1)%dash.colors.length]);
+    b.type='button';b.style.setProperty('--dv-c',all?DEPT[0]:DEPT[1+(i-1)%6]);
     b.setAttribute('aria-pressed',String(all?!p.dept:p.dept===d.unit));
     h.append(ic,node('span','',all?'ทั้งหมด':deptName(d.unit)));
-    const l1=node('span','dv-line');l1.append('หน่วย จากแผน ',val('deptcards',d,'plan',fmt(d.plan)));
-    const l2=node('span','dv-line '+gcls(d.gap));l2.append(val('deptcards',d,'pct',pc(d.pct)),' · ',val('deptcards',d,'gap',sg(d.gap)));
+    const l1=node('span','dv-line');l1.append('จากแผน ',val('deptcards',d,'plan',fmt(d.plan)));
+    const l2=node('span','dv-pill '+stat(d.gap));l2.append(d.gap<0?'▼ ':d.gap>0?'▲ ':'＝ ',val('deptcards',d,'pct',pc(d.pct)),' · ',val('deptcards',d,'gap',sg(d.gap)));
     b.append(h,val('deptcards',d,'actual',fmt(d.actual),'dv-dbig'),l1,l2);
     b.onclick=()=>dash.setParams(all||p.dept===d.unit?{dept:'',div:'',office:'',level:'dept'}:{dept:d.unit,div:'',office:'',level:'div'});
     return b;}));
@@ -340,23 +360,23 @@ dash.draw('boxes',(el)=>{
   const rows=[...data].sort((a,b)=>p.level==='dept'?a.unit.localeCompare(b.unit):a.gap-b.gap||b.plan-a.plan),show=allBoxes?rows:rows.slice(0,12);
   const chs=CHS.filter(c=>!p.channel||c[1]===p.channel);
   el.replaceChildren(...show.map(d=>{
-    const v=(f,t,c,tag)=>val('boxes',d,f,t,c,tag),box=node('article','dv-box');
+    const v=(f,t,c,tag)=>val('boxes',d,f,t,c,tag),box=node('article','dv-box '+stat(d.gap));
     const nm=node('button','dv-bname',p.level==='dept'?deptName(d.unit):p.level==='div'?'กอง '+d.unit:d.unit);nm.type='button';nm.onclick=()=>drill(p,d.unit);
     const tot=node('div','dv-btot');tot.append(v('actual',fmt(d.actual),'','b'),'หน่วย · ',v('projects',fmt(d.projects)),' โครงการ');
     const st=node('div','dv-stack');st.setAttribute('aria-hidden','true');
-    chs.forEach(([k])=>{if(!d[k+'_actual'])return;const i=node('span');i.style.cssText=`flex:${d[k+'_actual']} 0 0;background:${dash.colors[CHS.findIndex(c=>c[0]===k)]}`;st.append(i);});
+    chs.forEach(([k])=>{if(!d[k+'_actual'])return;const i=node('span');i.style.cssText=`flex:${d[k+'_actual']} 0 0;background:${CHC[CHS.findIndex(c=>c[0]===k)]}`;st.append(i);});
     const line=(c,...x)=>{const g=node('div','dv-g '+c);g.append(...x);return g;};
-    box.append(nm,tot,st,line('dv-gh',node('span','','ช่องทาง'),node('span','','แผน'),node('span','','ผล'),node('span','','ต่าง')));
-    chs.forEach(([k,n])=>{const l=node('span'),i=node('i','dv-key');i.style.background=dash.colors[CHS.findIndex(c=>c[0]===k)];l.append(i,n);
-      box.append(line('',l,v(k+'_plan',fmt(d[k+'_plan'])),v(k+'_actual',fmt(d[k+'_actual']),'','b'),v(k+'_gap',sg(d[k+'_gap']),gcls(d[k+'_gap']))));});
-    box.append(line('dv-gt',node('span','','รวม'),v('plan',fmt(d.plan)),v('actual',fmt(d.actual)),v('gap',sg(d.gap),gcls(d.gap))));
+    box.append(nm,tot,st,line('dv-gh',node('span','','ช่องทาง'),node('b','dv-tp','แผน'),node('b','dv-ta','ผล'),node('span','','ต่าง')));
+    chs.forEach(([k,n])=>{const l=node('span'),i=node('i','dv-key');i.style.background=CHC[CHS.findIndex(c=>c[0]===k)];l.append(i,n);
+      box.append(line('',l,v(k+'_plan',fmt(d[k+'_plan']),'dv-tp'),v(k+'_actual',fmt(d[k+'_actual']),'dv-ta','b'),v(k+'_gap',sg(d[k+'_gap']),gcls(d[k+'_gap']))));});
+    box.append(line('dv-gt',node('span','','รวม'),v('plan',fmt(d.plan),'dv-tp'),v('actual',fmt(d.actual),'dv-ta'),v('gap',sg(d.gap),gcls(d.gap))));
     const mon=node('div','dv-mon'),ml=(t,...x)=>{const r=node('div'),s=node('span');s.append(...x);r.append(node('span','',t),s);mon.append(r);};
     ml('เดือนที่มีผลงาน',v('active',fmt(d.active)),' จาก ',v('span',fmt(d.span)),' เดือน');
     ml('เดือนที่ผลถึงแผน',v('hit',fmt(d.hit)),' เดือน');
     ml('เดือนที่ต่ำกว่าแผน',v('miss',fmt(d.miss),d.miss?'dv-bad':''),' เดือน');
     ml('ผลเฉลี่ยต่อเดือน',v('avg',d3.format(',.1f')(d.avg)),' หน่วย');
-    const ver=node('div','dv-verdict'),vb=node('b');ver.style.setProperty('--dv-v',d.gap<0?'var(--color-bad)':d.gap>0?'var(--color-ok)':'var(--color-fg)');
-    if(d.gap)vb.append(d.gap<0?'▼ ต่ำกว่าแผน ':'▲ สูงกว่าแผน ',v('absgap',fmt(d.absgap)),' หน่วย');else vb.append('ผลเท่ากับแผน');
+    const ver=node('div','dv-verdict'),vb=node('b');
+    if(d.gap)vb.append(d.gap<0?'▼ ต่ำกว่าแผน ':'▲ สูงกว่าแผน ',v('absgap',fmt(d.absgap)),' หน่วย');else vb.append('＝ เท่ากับแผน');
     const vs=node('span','dv-sub');if(d.pct==null)vs.append('ไม่ได้ตั้งแผนไว้');else vs.append('ทำได้ ',v('pct',pc(d.pct)),' ของแผน');
     ver.append(vb,vs);box.append(mon,ver);return box;}));
   if(rows.length>12){const b=node('button','dv-btn',allBoxes?'ย่อรายการ':`แสดงทั้งหมด ${rows.length} กล่อง`);b.type='button';b.style.gridColumn='1/-1';b.style.justifySelf='start';b.onclick=()=>{allBoxes=!allBoxes;dash.draw('boxes');};el.append(b);}
@@ -371,9 +391,9 @@ dash.draw('units',(el)=>{
   const show=allUnits?rows:rows.slice(0,16);el.classList.toggle('dv-narrow',el.clientWidth<560);
   el.replaceChildren(...show.map(d=>{
     const r=node('button','dv-row');r.type='button';r.setAttribute('aria-label',`${d.unit} ผล ${fmt(d.actual)} แผน ${fmt(d.plan)} ผลต่าง ${sg(d.gap)}`);
-    const t=node('span','dv-track'),b=node('span','dv-bar'),q=node('span','dv-plan');
-    b.style.cssText=`width:${d.actual/mx*99}%;background:${dash.colors[0]}`;q.style.left=d.plan/mx*99+'%';t.append(b);if(d.plan)t.append(q);
-    r.append(node('span','',d.unit),t,node('span','dv-r',`${fmt(d.actual)} / ${fmt(d.plan)}`),node('span','dv-r'+(d.gap<0?' dv-bad':d.gap>0?' dv-ok':''),sg(d.gap)));
+    const t=node('span','dv-track'),b=node('span','dv-bar'),q=node('span','dv-bar dv-plan');
+    b.style.width=d.actual/mx*100+'%';q.style.width=d.plan/mx*100+'%';t.append(q,b);
+    r.append(node('span','',d.unit),t,(()=>{const n=node('span','dv-r');n.append(node('b','dv-ta',fmt(d.actual)),' / ',node('b','dv-tp',fmt(d.plan)));return n;})(),node('span','dv-r'+(d.gap<0?' dv-bad':d.gap>0?' dv-ok':''),sg(d.gap)));
     r.onclick=()=>drill(p,d.unit);
     return r;}));
   if(rows.length>16){const b=node('button','dv-btn dv-more',allUnits?'ย่อรายการ':`แสดงทั้งหมด ${rows.length} หน่วย`);b.type='button';b.onclick=()=>{allUnits=!allUnits;dash.draw('units');};el.append(b);}
@@ -382,7 +402,7 @@ dash.draw('units',(el)=>{
 const pairs=(name)=>dash.draw(name,(el)=>{
   const data=ready(el,name);if(!data)return;const mx=d3.max(data,d=>Math.max(d.plan,d.actual))||1;
   el.replaceChildren(...data.map(d=>{const g=node('div','dv-pair');g.append(node('div','',d.name));
-    for(const [k,c] of [['plan','var(--cds-chart-muted)'],['actual',dash.colors[0]]]){const l=node('div','dv-pl'),i=node('i');i.style.cssText=`width:${d[k]/mx*100}%;background:${c}`;const w=node('div');w.append(i);l.append(w,node('span','dv-r',fmt(d[k])));g.append(l);}
+    for(const [k,c] of [['plan',PLAN],['actual',ACT]]){const l=node('div','dv-pl'),i=node('i');i.style.cssText=`width:${d[k]/mx*100}%;background:${c}`;const w=node('div');w.append(i);l.append(w,node('b','dv-r '+(k==='plan'?'dv-tp':'dv-ta'),fmt(d[k])));g.append(l);}
     return g;}));
 });
 pairs('channels');pairs('types');

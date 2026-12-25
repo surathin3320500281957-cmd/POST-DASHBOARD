@@ -113,6 +113,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 .dv-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .dv-act{font:inherit;font-size:14px;font-weight:700;color:#fff;border:2px solid transparent;border-radius:12px;padding:9px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(23,35,60,.2)}
 .dv-act:hover{filter:brightness(1.1)}.dv-act:focus-visible{outline:3px solid #FFD400;outline-offset:2px}
+.dv-exp{margin-bottom:14px}.dv-table .dv-c{text-align:center;font-variant-numeric:tabular-nums}
 .dv-pdf{background:#D91E2E}.dv-xls{background:#0E7A3F}.dv-reset{background:#7C3AED}
 .dv-tall{max-height:560px;overflow:auto}
 .dv-sum thead th{text-align:center;white-space:nowrap;border:1px solid var(--color-border-line)}
@@ -147,7 +148,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
   <label class="dv-f">ช่องทาง
     <select class="dash-select" data-param="channel"><option value="">ทุกช่องทาง</option><option>Post</option><option>เช่าซื้อ</option><option>เช่าซื้อ คบส.</option></select></label>
 </div>
-<div class="dv-acts" id="actions"><button type="button" class="dv-act dv-reset">🧹 ล้างตัวกรอง</button><button type="button" class="dv-act dv-pdf">📄 Export PDF (ดูตัวอย่าง)</button><button type="button" class="dv-act dv-xls">📊 Export Excel</button><span class="dv-sub" role="status" data-draw="export-msg"></span></div></div>
+<div class="dv-acts" id="actions"><button type="button" class="dv-act dv-reset">🧹 ล้างตัวกรอง</button></div></div>
 
 <section id="dept-cards" aria-label="สรุปรายฝ่าย"><div class="dv-dcards" data-draw="dcards" data-source="deptcards">—</div></section>
 
@@ -167,7 +168,8 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 <section class="dv-card" id="summary-table">
   <div class="dv-head"><div><h2 class="dv-h2" id="h-sumtable">ตารางสรุปแผนและผลราย<span data-draw="sum-level">—</span></h2><div class="dv-sub">หน่วยที่ส่งมอบ แยกตามช่องทาง</div></div>
     <div class="dv-seg"><button type="button" class="dv-btn" data-set="level" data-val="dept">ฝ่าย</button><button type="button" class="dv-btn" data-set="level" data-val="div">กอง</button><button type="button" class="dv-btn" data-set="level" data-val="office">สำนักงาน</button></div></div>
-  <div class="dv-scroll dv-tall" tabindex="0" role="group" aria-label="ตารางสรุป เลื่อนดูได้"><table class="dv-table dv-sum"><thead><tr><th class="dv-h" style="--h:#1565FF" rowspan="2">หน่วย</th><th class="dv-h" style="--h:#00A7E8" rowspan="2">โครงการ</th><th class="dv-h" style="--h:#8B2CF5" colspan="2">Post</th><th class="dv-h" style="--h:#F0147A" colspan="2">เช่าซื้อ</th><th class="dv-h" style="--h:#00B8A0" colspan="2">เช่าซื้อ คบส.</th><th class="dv-h" style="--h:#FFC400" colspan="2">รวม</th><th class="dv-h" style="--h:#FF8A00" rowspan="2">ผลต่าง</th><th class="dv-h" style="--h:#2FB344" rowspan="2">% ของแผน</th><th class="dv-h" style="--h:#C24BE8" rowspan="2">สถานะ</th></tr><tr><th class="dv-h" style="--h:#8B2CF5">แผน</th><th class="dv-h" style="--h:#8B2CF5">ผล</th><th class="dv-h" style="--h:#F0147A">แผน</th><th class="dv-h" style="--h:#F0147A">ผล</th><th class="dv-h" style="--h:#00B8A0">แผน</th><th class="dv-h" style="--h:#00B8A0">ผล</th><th class="dv-h" style="--h:#FFC400">แผน</th><th class="dv-h" style="--h:#FFC400">ผล</th></tr></thead>
+  <div class="dv-acts dv-exp" id="export-sum"><button type="button" class="dv-act dv-pdf" data-scope="sum" aria-label="Export PDF ตารางสรุป">📄 Export PDF (ดูตัวอย่าง)</button><button type="button" class="dv-act dv-xls" data-scope="sum" aria-label="Export Excel ตารางสรุป">📊 Export Excel</button><span class="dv-sub" role="status" data-draw="export-msg" data-for="sum"></span></div>
+  <div class="dv-scroll dv-tall" tabindex="0" role="group" aria-label="ตารางสรุป เลื่อนดูได้"><table class="dv-table dv-sum"><thead><tr><th class="dv-h" style="--h:#1565FF" rowspan="2">หน่วย</th><th class="dv-h" style="--h:#00A7E8" rowspan="2">จำนวนโครงการ</th><th class="dv-h" style="--h:#8B2CF5" colspan="2">Post</th><th class="dv-h" style="--h:#F0147A" colspan="2">เช่าซื้อ</th><th class="dv-h" style="--h:#00B8A0" colspan="2">เช่าซื้อ คบส.</th><th class="dv-h" style="--h:#FFC400" colspan="2">รวม</th><th class="dv-h" style="--h:#FF8A00" rowspan="2">ผลต่าง</th><th class="dv-h" style="--h:#2FB344" rowspan="2">% ของแผน</th><th class="dv-h" style="--h:#C24BE8" rowspan="2">สถานะ</th></tr><tr><th class="dv-h" style="--h:#8B2CF5">แผน</th><th class="dv-h" style="--h:#8B2CF5">ผล</th><th class="dv-h" style="--h:#F0147A">แผน</th><th class="dv-h" style="--h:#F0147A">ผล</th><th class="dv-h" style="--h:#00B8A0">แผน</th><th class="dv-h" style="--h:#00B8A0">ผล</th><th class="dv-h" style="--h:#FFC400">แผน</th><th class="dv-h" style="--h:#FFC400">ผล</th></tr></thead>
     <tbody data-draw="sumbody"></tbody><tfoot data-draw="sumfoot"></tfoot></table></div>
 </section>
 
@@ -198,6 +200,7 @@ button.dv-row:hover{background:color-mix(in srgb,var(--color-fg) 6%,transparent)
 <section class="dv-card" id="projects">
   <div class="dv-head"><div><h2 class="dv-h2" id="h-projects">รายโครงการ</h2><div class="dv-sub">พบ <span data-draw="pcount">—</span> โครงการที่มีแผนหรือผลในตัวกรองนี้</div></div>
     <input class="dv-search" type="search" placeholder="ค้นหาชื่อ รหัส หรือสำนักงาน" aria-label="ค้นหาโครงการ"></div>
+  <div class="dv-acts dv-exp" id="export-proj"><button type="button" class="dv-act dv-pdf" data-scope="proj" aria-label="Export PDF ตารางรายโครงการ">📄 Export PDF (ดูตัวอย่าง)</button><button type="button" class="dv-act dv-xls" data-scope="proj" aria-label="Export Excel ตารางรายโครงการ">📊 Export Excel</button><span class="dv-sub" role="status" data-draw="export-msg" data-for="proj"></span></div>
   <div class="dv-scroll"><table class="dv-table" data-source="projects" data-row-key="code">
     <thead><tr><th class="dv-h" style="--h:#1565FF" data-field="code">รหัส</th><th class="dv-h" style="--h:#00A7E8" data-field="project">โครงการ</th><th class="dv-h" style="--h:#F0147A" data-field="office">สำนักงาน</th><th class="dv-h" style="--h:#8B2CF5" data-field="ptype">ประเภท</th>
       <th class="dv-h dv-n" style="--h:#FF8A00" data-field="plan"><button type="button" class="dv-sort" data-sort="plan">แผน</button></th><th class="dv-h dv-n" style="--h:#3D7BFF" data-field="actual"><button type="button" class="dv-sort" data-sort="actual">ผล</button></th><th class="dv-h dv-n" style="--h:#FFC400" data-field="gap"><button type="button" class="dv-sort" data-sort="gap">ผลต่าง</button></th><th class="dv-h dv-n" style="--h:#2FB344" data-field="pct"><button type="button" class="dv-sort" data-sort="pct">% ของแผน</button></th></tr></thead>
@@ -464,7 +467,7 @@ const word=(g)=>g<0?'ต่ำกว่าแผน':g>0?'สูงกว่า�
 const sortedBoxes=()=>{const p=P(),g=dash.data('boxes');return g.status!=='ok'?[]:[...g.data].sort((a,b)=>p.level==='dept'?a.unit.localeCompare(b.unit):p.usort==='gap'?a.gap-b.gap||b.plan-a.plan:b.actual-a.actual);};
 const SUMK=['projects','post_plan','post_actual','hp_plan','hp_actual','kbs_plan','kbs_actual','plan','actual'];
 const sumRow=(src,d,l)=>{const tr=node('tr');tr.append(node('td','',unitName(d.unit,l)));
-  SUMK.forEach(k=>{const td=node('td','dv-n'+(/plan$/.test(k)?' dv-tp':/actual$/.test(k)?' dv-ta':''));td.append(val(src,d,k,fmt(d[k])));tr.append(td);});
+  SUMK.forEach(k=>{const td=node('td',(k==='projects'?'dv-c':'dv-n')+(/plan$/.test(k)?' dv-tp':/actual$/.test(k)?' dv-ta':''));td.append(val(src,d,k,fmt(d[k])));tr.append(td);});
   const g=node('td','dv-n '+gcls(d.gap));g.append(val(src,d,'gap',sg(d.gap)));const q=node('td','dv-n');q.append(val(src,d,'pct',pc(d.pct)));
   const s=node('td');s.append(node('span','dv-pill '+stat(d.gap),(d.gap<0?'▼ ':d.gap>0?'▲ ':'＝ ')+word(d.gap)));tr.append(g,q,s);return tr;};
 dash.draw('sum-level',(el)=>{el.textContent=LV[P().level]||'หน่วย'});
@@ -478,7 +481,7 @@ const projRows=()=>hits().sort((a,b)=>a[sort]==null?(b[sort]==null?0:1):b[sort]=
 const MN=['ต.ค.68','พ.ย.68','ธ.ค.68','ม.ค.69','ก.พ.69','มี.ค.69','เม.ย.69','พ.ค.69','มิ.ย.69','ก.ค.69','ส.ค.69','ก.ย.69'];
 const filterText=()=>{const p=P(),t=p.period;return [['ช่วงเวลา',!t?'ทั้งปี (ต.ค.68–ก.ย.69)':t[0]==='Q'?'ไตรมาส '+t.slice(1):MN[+t.slice(1)-1]],['ฝ่าย',p.dept?deptName(p.dept).replace('ฝ่าย ',''):'ทั้งหมด'],['กอง',p.div||'ทั้งหมด'],['สำนักงาน',p.office||'ทั้งหมด'],['ประเภทโครงการ',p.ptype||'ทั้งหมด'],['ช่องทาง',p.channel||'ทั้งหมด'],...(q?[['คำค้นโครงการ',q]]:[])];};
 const inPeriod=(d)=>{const t=P().period;return !t||(t[0]==='Q'?Math.ceil(d.mi/3)===+t.slice(1):d.mi===+t.slice(1));};
-const say=(m)=>ALL('[data-draw=export-msg]').forEach(e=>{e.dataset.msg=m;dash.draw('export-msg')});
+const say=(m,sc)=>ALL(`[data-draw=export-msg][data-for=${sc}]`).forEach(e=>{e.dataset.msg=m;dash.draw('export-msg')});
 dash.draw('export-msg',(el)=>{el.textContent=el.dataset.msg||''});
 const saveFile=async(filename,blob)=>{
   if(window.dashLocal){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true;}
@@ -495,14 +498,14 @@ const zip=(files)=>{const te=new TextEncoder(),out=[],cen=[];let off=0;
     out.push(hd(0x04034b50,com),nm,b);cen.push(hd(0x02014b50,[[20,2],...com,[0,2],[0,2],[0,2],[0,4],[off,4]]),nm);off+=30+nm.length+b.length;}
   const cl=cen.reduce((a,b)=>a+b.length,0);
   return new Blob([...out,...cen,hd(0x06054b50,[[0,2],[0,2],[files.length,2],[files.length,2],[cl,4],[off,4],[0,2]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});};
-const buildXlsx=()=>{
+const buildXlsx=(scope)=>{
   const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],xfs=[],ix=(a,v)=>{let i=a.indexOf(v);if(i<0)i=a.push(v)-1;return i;};
   const style=({b,sz=10,c='17233C',fill,num=0,al='left',line=1}={})=>{
     const f=ix(fonts,`<font>${b?'<b/>':''}<sz val="${sz}"/><color rgb="FF${c}"/><name val="Tahoma"/></font>`),g=fill?ix(fills,`<fill><patternFill patternType="solid"><fgColor rgb="FF${fill}"/><bgColor indexed="64"/></patternFill></fill>`):0;
     return ix(xfs,`<xf numFmtId="${num}" fontId="${f}" fillId="${g}" borderId="${line}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${al}" vertical="center"/></xf>`);};
   style({line:0});
   const T=style({b:1,sz:16,c:'FFFFFF',fill:'1239B5',line:0}),S=style({c:'2A4C9A',line:0}),H=(fill)=>style({b:1,fill,al:'center'}),tx=style(),n=(c,b,fill)=>style({num:3,al:'right',c,b,fill}),pf=(b,fill)=>style({num:165,al:'right',b,fill}),gp=(v,b,fill)=>style({num:164,al:'right',b,fill,c:v<0?'C81E2C':v>0?'007A45':'17233C'});
-  const st=(g)=>style({b:1,al:'center',fill:g<0?'D91E2E':g>0?'008A4E':'FFC400',c:g?'FFFFFF':'3A2A00'});
+  const ct=(b,fill)=>style({num:3,al:'center',b,fill}),st=(g)=>style({b:1,al:'center',fill:g<0?'D91E2E':g>0?'008A4E':'FFC400',c:g?'FFFFFF':'3A2A00'});
   const PL='B84A00',AC='1254D8',TF='E3ECFF';
   const sheet=()=>({rows:[],merges:[],cols:[],freeze:null,filter:null});
   const cell=(v,s,f)=>({v,s,f});
@@ -510,14 +513,14 @@ const buildXlsx=()=>{
   // สรุปรายหน่วย
   const lv=P().level,A=sheet();head(A,'สรุปผลส่งมอบราย'+LV[lv]+' ปีงบประมาณ 2569',13);
   const G=[['E6DBFF','Post'],['FFD9EA','เช่าซื้อ'],['CFF5EE','เช่าซื้อ คบส.'],['FFF0B8','รวม']];
-  A.rows.push([cell(LV[lv],H('DCE8FF')),cell('โครงการ',H('D9F2FF')),...G.flatMap(([c,t])=>[cell(t,H(c)),cell(null,H(c))]),cell('ผลต่าง',H('FFE3CC')),cell('% ของแผน',H('DDF5DD')),cell('สถานะ',H('F3E1FF'))]);
+  A.rows.push([cell(LV[lv],H('DCE8FF')),cell('จำนวนโครงการ',H('D9F2FF')),...G.flatMap(([c,t])=>[cell(t,H(c)),cell(null,H(c))]),cell('ผลต่าง',H('FFE3CC')),cell('% ของแผน',H('DDF5DD')),cell('สถานะ',H('F3E1FF'))]);
   A.rows.push([cell(null,H('DCE8FF')),cell(null,H('D9F2FF')),...G.flatMap(([c])=>[cell('แผน',H(c)),cell('ผล',H(c))]),cell(null,H('FFE3CC')),cell(null,H('DDF5DD')),cell(null,H('F3E1FF'))]);
   A.merges.push('A4:A5','B4:B5','C4:D4','E4:F4','G4:H4','I4:J4','K4:K5','L4:L5','M4:M5');
   const bx=sortedBoxes();
-  bx.forEach(d=>{const r=A.rows.length+1;A.rows.push([cell(unitName(d.unit,lv),tx),cell(d.projects,n()),...['post','hp','kbs'].flatMap(k=>[cell(d[k+'_plan'],n(PL)),cell(d[k+'_actual'],n(AC))]),cell(d.plan,n(PL,1),`C${r}+E${r}+G${r}`),cell(d.actual,n(AC,1),`D${r}+F${r}+H${r}`),cell(d.gap,gp(d.gap),`J${r}-I${r}`),cell(d.pct==null?'ไม่มีแผน':d.pct,pf(),`IF(I${r}=0,"ไม่มีแผน",J${r}/I${r})`),cell(word(d.gap),st(d.gap))]);});
-  if(bx.length){const e=A.rows.length,r=e+1,t=dash.data('boxtotal').data[0],sm=(k,i,c)=>cell(t[k],n(c,1,TF),`SUM(${colL(i)}6:${colL(i)}${e})`);
+  bx.forEach(d=>{const r=A.rows.length+1;A.rows.push([cell(unitName(d.unit,lv),tx),cell(d.projects,ct()),...['post','hp','kbs'].flatMap(k=>[cell(d[k+'_plan'],n(PL)),cell(d[k+'_actual'],n(AC))]),cell(d.plan,n(PL,1),`C${r}+E${r}+G${r}`),cell(d.actual,n(AC,1),`D${r}+F${r}+H${r}`),cell(d.gap,gp(d.gap),`J${r}-I${r}`),cell(d.pct==null?'ไม่มีแผน':d.pct,pf(),`IF(I${r}=0,"ไม่มีแผน",J${r}/I${r})`),cell(word(d.gap),st(d.gap))]);});
+  if(bx.length){const e=A.rows.length,r=e+1,t=dash.data('boxtotal').data[0],sm=(k,i,c)=>cell(t[k],k==='projects'?ct(1,TF):n(c,1,TF),`SUM(${colL(i)}6:${colL(i)}${e})`);
     A.rows.push([cell('รวมทั้งสิ้น',style({b:1,fill:TF})),...SUMK.map((k,i)=>sm(k,i+1,/plan$/.test(k)?PL:/actual$/.test(k)?AC:undefined)),cell(t.gap,gp(t.gap,1,TF),`J${r}-I${r}`),cell(t.pct==null?'ไม่มีแผน':t.pct,pf(1,TF),`IF(I${r}=0,"ไม่มีแผน",J${r}/I${r})`),cell(word(t.gap),st(t.gap))]);}
-  A.cols=[28,10,10,10,10,10,10,10,10,10,11,12,15];A.freeze=['B6',1,5];
+  A.cols=[28,16,10,10,10,10,10,10,10,10,11,12,15];A.freeze=['B6',1,5];
   // รายเดือน
   const B=sheet();head(B,'แผนและผลส่งมอบรายเดือน ปีงบประมาณ 2569',7);
   B.rows.push([['เดือน','DCE8FF'],['แผน','FFE3CC'],['ผล','D9F2FF'],['ผลต่าง','FFF0B8'],['% ของแผน','DDF5DD'],['แผนสะสม','FFD9EA'],['ผลสะสม','E6DBFF']].map(([t,c])=>cell(t,H(c))));
@@ -531,7 +534,7 @@ const buildXlsx=()=>{
   const pr=projRows();pr.forEach(d=>{const r=C.rows.length+1;C.rows.push([cell(d.code,tx),cell(d.project,tx),cell(d.office,tx),cell(d.ptype,tx),cell(d.plan,n(PL)),cell(d.actual,n(AC)),cell(d.gap,gp(d.gap),`F${r}-E${r}`),cell(d.pct==null?'ไม่มีแผน':d.pct,pf(),`IF(E${r}=0,"ไม่มีแผน",F${r}/E${r})`),cell(word(d.gap),st(d.gap))]);});
   if(pr.length){const e=C.rows.length,r=e+1,a=d3.sum(pr,d=>d.plan),b=d3.sum(pr,d=>d.actual);C.filter=`A4:I${e}`;C.rows.push([cell('รวม',style({b:1,fill:TF})),...[0,0,0].map(()=>cell(null,style({b:1,fill:TF}))),cell(a,n(PL,1,TF),`SUM(E5:E${e})`),cell(b,n(AC,1,TF),`SUM(F5:F${e})`),cell(b-a,gp(b-a,1,TF),`F${r}-E${r}`),cell(a?b/a:'ไม่มีแผน',pf(1,TF),`IF(E${r}=0,"ไม่มีแผน",F${r}/E${r})`),cell(word(b-a),st(b-a))]);}
   C.cols=[11,46,28,17,10,10,11,12,15];C.freeze=['C5',2,4];
-  const sheets=[['สรุปรายหน่วย',A],['รายเดือน',B],['รายโครงการ',C]],NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',XD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const sheets=scope==='proj'?[['รายโครงการ',C]]:[['สรุปรายหน่วย',A],['รายเดือน',B]],NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',XD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
   const sx=(sh,i)=>XD+`<worksheet ${NS}><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"${i?'':' tabSelected="1"'} workbookViewId="0"><pane xSplit="${sh.freeze[1]}" ySplit="${sh.freeze[2]}" topLeftCell="${sh.freeze[0]}" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${sh.cols.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`+
     sh.rows.map((r,y)=>`<row r="${y+1}"${y?'':' ht="30" customHeight="1"'}>`+r.map((c,x)=>{const R=colL(x)+(y+1);if(c.v==null)return `<c r="${R}" s="${c.s}"/>`;const f=c.f?`<f>${xml(c.f)}</f>`:'';
       return typeof c.v==='number'?`<c r="${R}" s="${c.s}">${f}<v>${c.v}</v></c>`:f?`<c r="${R}" s="${c.s}" t="str">${f}<v>${xml(c.v)}</v></c>`:`<c r="${R}" s="${c.s}" t="inlineStr"><is><t xml:space="preserve">${xml(c.v)}</t></is></c>`;}).join('')+'</row>').join('')+
@@ -540,20 +543,20 @@ const buildXlsx=()=>{
   return zip([
     ['[Content_Types].xml',XD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
     ['_rels/.rels',XD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ['xl/workbook.xml',XD+`<workbook ${NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([t],i)=>`<sheet name="${t}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${C.filter?`<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="2" hidden="1">'รายโครงการ'!${C.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName></definedNames>`:''}</workbook>`],
+    ['xl/workbook.xml',XD+`<workbook ${NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([t],i)=>`<sheet name="${t}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${scope==='proj'&&C.filter?`<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'รายโครงการ'!${C.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName></definedNames>`:''}</workbook>`],
     ['xl/_rels/workbook.xml.rels',XD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ['xl/styles.xml',XD+`<styleSheet ${NS}><numFmts count="2"><numFmt numFmtId="164" formatCode="+#,##0;\u2212#,##0;0"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${bd}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
     ...parts]);
 };
 
 // ---------- PDF: เปิดแท็บตัวอย่างก่อนพิมพ์ ----------
-const buildPreview=()=>{
+const buildPreview=(scope)=>{const det=scope==='proj';
   const k=dash.data('kpi').data[0],lv=P().level,bx=sortedBoxes(),t=dash.data('boxtotal').data[0],pr=projRows(),e=xml,cls=(g)=>g<0?'dn':g>0?'up':'ev',mk=(g)=>g<0?'▼':g>0?'▲':'＝';
   const ms=dash.data('months').data.filter(inPeriod),mx=Math.max(1,...ms.flatMap(d=>[d.plan,d.actual])),st=1000/ms.length,w=Math.min(34,st*.36);
   const svg=`<svg viewBox="0 0 1000 250" role="img" aria-label="แผนและผลรายเดือน"><line x1="0" x2="1000" y1="222" y2="222" stroke="#1565FF"/>${ms.map((d,i)=>{const c=st*(i+.5),h=(v)=>v/mx*190;return `<rect x="${c-w-1}" y="${222-h(d.plan)}" width="${w}" height="${h(d.plan)}" fill="#FF8A00"/><rect x="${c+1}" y="${222-h(d.actual)}" width="${w}" height="${h(d.actual)}" fill="#1565FF"/><text x="${c-w/2-1}" y="${217-h(d.plan)}" fill="#B84A00">${fmt(d.plan)}</text><text x="${c+w/2+1}" y="${217-h(d.actual)}" fill="#1254D8">${fmt(d.actual)}</text><text x="${c}" y="241" fill="#17233c">${e(d.month)}</text>`;}).join('')}</svg>`;
-  const sr=(d,l)=>`<tr><td>${e(unitName(d.unit,l))}</td>${SUMK.map(x=>`<td class="n ${/plan$/.test(x)?'p':/actual$/.test(x)?'a':''}">${fmt(d[x])}</td>`).join('')}<td class="n t${cls(d.gap)}">${sg(d.gap)}</td><td class="n">${pc(d.pct)}</td><td><b class="s ${cls(d.gap)}">${mk(d.gap)} ${word(d.gap)}</b></td></tr>`;
+  const sr=(d,l)=>`<tr><td>${e(unitName(d.unit,l))}</td>${SUMK.map(x=>`<td class="${x==='projects'?'c':'n'} ${/plan$/.test(x)?'p':/actual$/.test(x)?'a':''}">${fmt(d[x])}</td>`).join('')}<td class="n t${cls(d.gap)}">${sg(d.gap)}</td><td class="n">${pc(d.pct)}</td><td><b class="s ${cls(d.gap)}">${mk(d.gap)} ${word(d.gap)}</b></td></tr>`;
   const now=new Date().toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'});
-  return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>รายงานหน่วยส่งมอบ ปีงบ 2569</title><style>
+  return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${det?'รายละเอียดรายโครงการ':'สรุปหน่วยส่งมอบ'} ปีงบ 2569</title><style>
 @page{size:A4 landscape;margin:11mm 10mm 13mm;@bottom-right{content:"หน้า " counter(page) " / " counter(pages);font:9pt Tahoma,sans-serif;color:#2a4c9a}}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#dfe9ff;color:#17233c;font:13px/1.5 "Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,Loma,sans-serif}
@@ -565,23 +568,24 @@ main{width:min(100% - 24px,1080px);margin:20px auto;background:#fff;padding:26px
 h2{font-size:16px;margin:18px 0 8px;break-after:avoid}.lg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 5px 0 12px}
 svg{display:block;width:100%}svg text{font-size:13px;text-anchor:middle;font-weight:600}.ch{break-inside:avoid}
 table{width:100%;border-collapse:collapse;font-size:11.5px}th,td{border:1px solid #c9d8f5;padding:4px 7px;text-align:left}th{text-align:center;font-weight:700}tr{break-inside:avoid}thead{display:table-header-group}
-.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.p{color:#B84A00}.a{color:#1254D8;font-weight:700}.tup{color:#007A45}.tdn{color:#C81E2C}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.c{text-align:center}.p{color:#B84A00}.a{color:#1254D8;font-weight:700}.tup{color:#007A45}.tdn{color:#C81E2C}
 .s{display:inline-block;border-radius:99px;padding:1px 9px;white-space:nowrap;font-size:10.5px}.up{background:#008A4E;color:#fff}.dn{background:#D91E2E;color:#fff}.ev{background:#FFC400;color:#3A2A00}
 .sum tr:last-child td{background:#E3ECFF;font-weight:700}
 @media print{body{background:#fff}.bar{display:none}main{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0;overflow:visible}.pg{break-before:page}}
 </style></head><body><div class="bar"><span>ตัวอย่างก่อนพิมพ์ · เลือกปลายทางเป็น “บันทึกเป็น PDF” ในหน้าต่างพิมพ์</span><button class="go" onclick="print()">🖨️ พิมพ์ / บันทึก PDF</button><button class="x" onclick="close()">✕ ปิดแท็บ</button></div>
-<main><div class="ban"><h1>รายงานผลการส่งมอบที่อยู่อาศัยรายหน่วย ปีงบประมาณ 2569</h1><p>${filterText().map(x=>e(x[0])+': <b>'+e(x[1])+'</b>').join(' · ')}</p><p>จัดทำเมื่อ ${e(now)}</p></div>
-<div class="k"><div>แผน<b class="p">${fmt(k.plan)}</b>หน่วย</div><div>ผล<b class="a">${fmt(k.actual)}</b>หน่วย</div><div>ผลเทียบแผน<b class="t${cls(k.gap)}">${pc(k.pct)}</b><span class="s ${cls(k.gap)}">${mk(k.gap)} ${word(k.gap)} ${k.gap?fmt(k.absgap)+' หน่วย':''}</span></div><div>สำนักงานที่ต่ำกว่าแผน<b>${fmt(k.below)}</b>จาก ${fmt(k.offices)} แห่ง</div></div>
-<div class="ch"><h2>แผนและผลรายเดือน <span class="lg"><i style="background:#FF8A00"></i>แผน<i style="background:#1565FF"></i>ผล</span></h2>${svg}</div>
-<section class="pg"><h2>ตารางสรุปราย${LV[lv]}</h2><table class="sum"><thead><tr><th rowspan="2" style="background:#DCE8FF">${LV[lv]}</th><th rowspan="2" style="background:#D9F2FF">โครงการ</th>${[['Post','#E6DBFF'],['เช่าซื้อ','#FFD9EA'],['เช่าซื้อ คบส.','#CFF5EE'],['รวม','#FFF0B8']].map(([a,c])=>`<th colspan="2" style="background:${c}">${a}</th>`).join('')}<th rowspan="2" style="background:#FFE3CC">ผลต่าง</th><th rowspan="2" style="background:#DDF5DD">% ของแผน</th><th rowspan="2" style="background:#F3E1FF">สถานะ</th></tr><tr>${['#E6DBFF','#FFD9EA','#CFF5EE','#FFF0B8'].map(c=>`<th style="background:${c}">แผน</th><th style="background:${c}">ผล</th>`).join('')}</tr></thead><tbody>${bx.map(d=>sr(d,lv)).join('')}${bx.length?sr(t,''):''}</tbody></table></section>
-<section class="pg"><h2>รายละเอียดรายโครงการ (${fmt(pr.length)} โครงการ)</h2><table><thead><tr>${[['รหัส','#DCE8FF'],['โครงการ','#D9F2FF'],['สำนักงาน','#FFD9EA'],['ประเภท','#E6DBFF'],['แผน','#FFE3CC'],['ผล','#D6E4FF'],['ผลต่าง','#FFF0B8'],['% ของแผน','#DDF5DD']].map(([a,c])=>`<th style="background:${c}">${a}</th>`).join('')}</tr></thead><tbody>${pr.map(d=>`<tr><td>${e(d.code)}</td><td>${e(d.project)}</td><td>${e(d.office)}</td><td>${e(d.ptype)}</td><td class="n p">${fmt(d.plan)}</td><td class="n a">${fmt(d.actual)}</td><td class="n t${cls(d.gap)}">${sg(d.gap)}</td><td class="n">${pc(d.pct)}</td></tr>`).join('')}</tbody></table></section></main></body></html>`;
+<main><div class="ban"><h1>${det?'รายละเอียดผลการส่งมอบรายโครงการ':'รายงานผลการส่งมอบที่อยู่อาศัยรายหน่วย'} ปีงบประมาณ 2569</h1><p>${filterText().map(x=>e(x[0])+': <b>'+e(x[1])+'</b>').join(' · ')}</p><p>จัดทำเมื่อ ${e(now)}</p></div>
+${det?"":`<div class="k"><div>แผน<b class="p">${fmt(k.plan)}</b>หน่วย</div><div>ผล<b class="a">${fmt(k.actual)}</b>หน่วย</div><div>ผลเทียบแผน<b class="t${cls(k.gap)}">${pc(k.pct)}</b><span class="s ${cls(k.gap)}">${mk(k.gap)} ${word(k.gap)} ${k.gap?fmt(k.absgap)+' หน่วย':''}</span></div><div>สำนักงานที่ต่ำกว่าแผน<b>${fmt(k.below)}</b>จาก ${fmt(k.offices)} แห่ง</div></div>
+<div class="ch"><h2>แผนและผลรายเดือน <span class="lg"><i style="background:#FF8A00"></i>แผน<i style="background:#1565FF"></i>ผล</span></h2>${svg}</div>`}
+${det?"":`<section class="pg"><h2>ตารางสรุปราย${LV[lv]}</h2><table class="sum"><thead><tr><th rowspan="2" style="background:#DCE8FF">${LV[lv]}</th><th rowspan="2" style="background:#D9F2FF">จำนวนโครงการ</th>${[['Post','#E6DBFF'],['เช่าซื้อ','#FFD9EA'],['เช่าซื้อ คบส.','#CFF5EE'],['รวม','#FFF0B8']].map(([a,c])=>`<th colspan="2" style="background:${c}">${a}</th>`).join('')}<th rowspan="2" style="background:#FFE3CC">ผลต่าง</th><th rowspan="2" style="background:#DDF5DD">% ของแผน</th><th rowspan="2" style="background:#F3E1FF">สถานะ</th></tr><tr>${['#E6DBFF','#FFD9EA','#CFF5EE','#FFF0B8'].map(c=>`<th style="background:${c}">แผน</th><th style="background:${c}">ผล</th>`).join('')}</tr></thead><tbody>${bx.map(d=>sr(d,lv)).join('')}${bx.length?sr(t,''):''}</tbody></table></section>`}
+${!det?"":`<section><h2>รายละเอียดรายโครงการ (${fmt(pr.length)} โครงการ)</h2><table><thead><tr>${[['รหัส','#DCE8FF'],['โครงการ','#D9F2FF'],['สำนักงาน','#FFD9EA'],['ประเภท','#E6DBFF'],['แผน','#FFE3CC'],['ผล','#D6E4FF'],['ผลต่าง','#FFF0B8'],['% ของแผน','#DDF5DD']].map(([a,c])=>`<th style="background:${c}">${a}</th>`).join('')}</tr></thead><tbody>${pr.map(d=>`<tr><td>${e(d.code)}</td><td>${e(d.project)}</td><td>${e(d.office)}</td><td>${e(d.ptype)}</td><td class="n p">${fmt(d.plan)}</td><td class="n a">${fmt(d.actual)}</td><td class="n t${cls(d.gap)}">${sg(d.gap)}</td><td class="n">${pc(d.pct)}</td></tr>`).join('')}</tbody></table></section>`}</main></body></html>`;
 };
-const canExport=()=>{const g=dash.data('kpi');if(g.status==='ok'&&g.data.length&&g.data[0].offices)return true;say('ไม่มีข้อมูลในตัวกรองนี้ให้ export');return false;};
-ALL('.dv-xls').forEach(b=>b.addEventListener('click',async()=>{if(!canExport())return;
-  try{say(await saveFile('สรุปหน่วยส่งมอบ-ปีงบ2569.xlsx',buildXlsx())?'สร้างไฟล์ Excel แล้ว':'หน้านี้ดาวน์โหลดไฟล์ไม่ได้');}catch(e){say('ยังไม่ได้บันทึกไฟล์ Excel');}}));
-ALL('.dv-pdf').forEach(b=>b.addEventListener('click',async()=>{if(!canExport())return;
-  const blob=new Blob([buildPreview()],{type:'text/html;charset=utf-8'});let w=null;
+const canExport=(sc)=>{const g=dash.data('kpi');if(g.status==='ok'&&g.data.length&&g.data[0].offices&&(sc!=='proj'||hits().length))return true;say('ไม่มีข้อมูลในตัวกรองนี้ให้ export',sc);return false;};
+const NAME={sum:'สรุปหน่วยส่งมอบ-ปีงบ2569',proj:'รายละเอียดโครงการ-ปีงบ2569'};
+ALL('.dv-xls').forEach(b=>b.addEventListener('click',async()=>{const sc=b.dataset.scope;if(!canExport(sc))return;
+  try{say(await saveFile(NAME[sc]+'.xlsx',buildXlsx(sc))?'สร้างไฟล์ Excel แล้ว':'หน้านี้ดาวน์โหลดไฟล์ไม่ได้',sc);}catch(e){say('ยังไม่ได้บันทึกไฟล์ Excel',sc);}}));
+ALL('.dv-pdf').forEach(b=>b.addEventListener('click',async()=>{const sc=b.dataset.scope;if(!canExport(sc))return;
+  const blob=new Blob([buildPreview(sc)],{type:'text/html;charset=utf-8'});let w=null;
   if(window.dashLocal){try{w=window.open(URL.createObjectURL(blob),'_blank');}catch(e){}
-    say(w?'เปิดแท็บตัวอย่าง PDF แล้ว':'เบราว์เซอร์บล็อกแท็บใหม่ กรุณาอนุญาต pop-up แล้วกดอีกครั้ง');return;}
-  try{say(await saveFile('ตัวอย่าง-PDF-หน่วยส่งมอบ.html',blob)?'ดาวน์โหลดตัวอย่างแล้ว เปิดไฟล์แล้วกดพิมพ์ / บันทึก PDF':'หน้านี้ดาวน์โหลดไฟล์ไม่ได้');}catch(e){say('ยังไม่ได้บันทึกตัวอย่าง PDF');}}));
+    say(w?'เปิดแท็บตัวอย่าง PDF แล้ว':'เบราว์เซอร์บล็อกแท็บใหม่ กรุณาอนุญาต pop-up แล้วกดอีกครั้ง',sc);return;}
+  try{say(await saveFile('ตัวอย่าง-PDF-'+NAME[sc]+'.html',blob)?'ดาวน์โหลดตัวอย่างแล้ว เปิดไฟล์แล้วกดพิมพ์ / บันทึก PDF':'หน้านี้ดาวน์โหลดไฟล์ไม่ได้',sc);}catch(e){say('ยังไม่ได้บันทึกตัวอย่าง PDF',sc);}}));
 })();</script></body></html>
